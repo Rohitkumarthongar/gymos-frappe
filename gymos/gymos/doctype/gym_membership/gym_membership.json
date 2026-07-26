@@ -1,0 +1,24 @@
+{
+ "doctype": "DocType",
+ "name": "Gym Membership",
+ "module": "GymOS",
+ "autoname": "format:MSHP-{YYYY}-{#####}",
+ "title_field": "gym_member",
+ "fields": [
+  {"fieldname": "gym_member", "fieldtype": "Link", "label": "Gym Member", "options": "Gym Member", "reqd": 1},
+  {"fieldname": "gym_organization", "fieldtype": "Link", "label": "Gym Organization", "options": "Gym Organization", "reqd": 1},
+  {"fieldname": "gym_branch", "fieldtype": "Link", "label": "Gym Branch", "options": "Gym Branch", "reqd": 1},
+  {"fieldname": "membership_plan", "fieldtype": "Link", "label": "Membership Plan", "options": "Gym Membership Plan", "reqd": 1},
+  {"fieldname": "start_date", "fieldtype": "Date", "label": "Start Date", "reqd": 1},
+  {"fieldname": "end_date", "fieldtype": "Date", "label": "End Date", "reqd": 1},
+  {"default": "Active", "fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "Draft\nActive\nFrozen\nExpired\nCancelled"},
+  {"fieldname": "freeze_until", "fieldtype": "Date", "label": "Freeze Until"},
+  {"fieldname": "sales_invoice", "fieldtype": "Link", "label": "Sales Invoice", "options": "Sales Invoice", "read_only": 1}
+ ],
+ "permissions": [
+  {"role": "GymOS Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "GymOS Receptionist", "read": 1, "write": 1, "create": 1},
+  {"role": "GymOS Member", "read": 1}
+ ],
+ "track_changes": 1
+}

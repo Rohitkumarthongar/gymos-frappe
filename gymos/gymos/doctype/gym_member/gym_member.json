@@ -1,0 +1,29 @@
+{
+ "doctype": "DocType",
+ "name": "Gym Member",
+ "module": "GymOS",
+ "autoname": "format:MEM-{YYYY}-{#####}",
+ "title_field": "full_name",
+ "search_fields": "full_name,mobile,email,biometric_id",
+ "field_order": ["full_name", "user", "email", "mobile", "gym_organization", "gym_branch", "biometric_id", "status", "date_of_birth", "emergency_contact", "medical_notes"],
+ "fields": [
+  {"fieldname": "full_name", "fieldtype": "Data", "label": "Full Name", "reqd": 1},
+  {"fieldname": "user", "fieldtype": "Link", "label": "Portal User", "options": "User", "unique": 1},
+  {"fieldname": "email", "fieldtype": "Data", "label": "Email", "options": "Email"},
+  {"fieldname": "mobile", "fieldtype": "Data", "label": "Mobile"},
+  {"fieldname": "gym_organization", "fieldtype": "Link", "label": "Gym Organization", "options": "Gym Organization", "reqd": 1},
+  {"fieldname": "gym_branch", "fieldtype": "Link", "label": "Home Branch", "options": "Gym Branch", "reqd": 1},
+  {"fieldname": "biometric_id", "fieldtype": "Data", "label": "Biometric ID"},
+  {"default": "Active", "fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "Lead\nActive\nInactive\nBlocked"},
+  {"fieldname": "date_of_birth", "fieldtype": "Date", "label": "Date of Birth"},
+  {"fieldname": "emergency_contact", "fieldtype": "Data", "label": "Emergency Contact"},
+  {"fieldname": "medical_notes", "fieldtype": "Small Text", "label": "Medical Notes", "permlevel": 1}
+ ],
+ "permissions": [
+  {"role": "GymOS Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "export": 1},
+  {"role": "GymOS Receptionist", "read": 1, "write": 1, "create": 1},
+  {"role": "GymOS Trainer", "read": 1},
+  {"role": "GymOS Member", "read": 1}
+ ],
+ "track_changes": 1
+}

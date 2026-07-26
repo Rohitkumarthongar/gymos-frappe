@@ -1,0 +1,18 @@
+{
+ "doctype": "DocType",
+ "name": "Gym Biometric Device",
+ "module": "GymOS",
+ "autoname": "field:device_id",
+ "title_field": "device_name",
+ "fields": [
+  {"fieldname": "device_name", "fieldtype": "Data", "label": "Device Name", "reqd": 1},
+  {"fieldname": "device_id", "fieldtype": "Data", "label": "Device ID", "reqd": 1, "unique": 1},
+  {"fieldname": "gym_branch", "fieldtype": "Link", "label": "Gym Branch", "options": "Gym Branch", "reqd": 1},
+  {"fieldname": "driver", "fieldtype": "Select", "label": "Driver", "options": "Mock\nZKTeco ADMS\nGeneric HTTP"},
+  {"fieldname": "api_secret", "fieldtype": "Password", "label": "API Secret", "reqd": 1},
+  {"default": "1", "fieldname": "enabled", "fieldtype": "Check", "label": "Enabled"},
+  {"fieldname": "last_sync_on", "fieldtype": "Datetime", "label": "Last Sync On", "read_only": 1}
+ ],
+ "permissions": [{"role": "GymOS Manager", "read": 1, "write": 1, "create": 1, "delete": 1}],
+ "track_changes": 1
+}

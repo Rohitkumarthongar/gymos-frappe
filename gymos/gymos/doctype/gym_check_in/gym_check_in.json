@@ -1,0 +1,21 @@
+{
+ "doctype": "DocType",
+ "name": "Gym Check In",
+ "module": "GymOS",
+ "autoname": "hash",
+ "fields": [
+  {"fieldname": "gym_member", "fieldtype": "Link", "label": "Gym Member", "options": "Gym Member", "reqd": 1},
+  {"fieldname": "gym_branch", "fieldtype": "Link", "label": "Gym Branch", "options": "Gym Branch", "reqd": 1},
+  {"fieldname": "event_time", "fieldtype": "Datetime", "label": "Event Time", "reqd": 1},
+  {"default": "IN", "fieldname": "direction", "fieldtype": "Select", "label": "Direction", "options": "IN\nOUT", "reqd": 1},
+  {"default": "Manual", "fieldname": "source", "fieldtype": "Select", "label": "Source", "options": "Manual\nQR\nBiometric\nImport"},
+  {"fieldname": "biometric_device", "fieldtype": "Link", "label": "Biometric Device", "options": "Gym Biometric Device"},
+  {"fieldname": "external_event_id", "fieldtype": "Data", "label": "External Event ID", "unique": 1}
+ ],
+ "permissions": [
+  {"role": "GymOS Manager", "read": 1, "write": 1, "create": 1},
+  {"role": "GymOS Receptionist", "read": 1, "create": 1},
+  {"role": "GymOS Member", "read": 1}
+ ],
+ "track_changes": 1
+}

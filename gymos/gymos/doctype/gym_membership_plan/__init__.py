@@ -1,0 +1,1 @@
+from .gym_membership_plan import GymMembershipPlan

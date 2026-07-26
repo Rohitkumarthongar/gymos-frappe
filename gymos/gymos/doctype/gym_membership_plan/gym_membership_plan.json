@@ -1,0 +1,20 @@
+{
+ "doctype": "DocType",
+ "name": "Gym Membership Plan",
+ "module": "GymOS",
+ "autoname": "format:PLAN-{plan_name}-{####}",
+ "title_field": "plan_name",
+ "fields": [
+  {"fieldname": "plan_name", "fieldtype": "Data", "label": "Plan Name", "reqd": 1},
+  {"fieldname": "gym_organization", "fieldtype": "Link", "label": "Gym Organization", "options": "Gym Organization", "reqd": 1},
+  {"fieldname": "duration_days", "fieldtype": "Int", "label": "Duration (Days)", "reqd": 1},
+  {"fieldname": "price", "fieldtype": "Currency", "label": "Price", "reqd": 1},
+  {"fieldname": "item", "fieldtype": "Link", "label": "ERPNext Item", "options": "Item"},
+  {"default": "1", "fieldname": "enabled", "fieldtype": "Check", "label": "Enabled"}
+ ],
+ "permissions": [
+  {"role": "GymOS Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
+  {"role": "GymOS Receptionist", "read": 1}
+ ],
+ "track_changes": 1
+}

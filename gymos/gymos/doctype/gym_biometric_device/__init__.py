@@ -1,0 +1,1 @@
+from .gym_biometric_device import GymBiometricDevice
